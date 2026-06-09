@@ -8,10 +8,15 @@
 import UIKit
 import AVFoundation
 import Photos
+import FirebaseAuth
 
 class CameraVC: UIViewController {
     
     @IBOutlet weak var previewView: UIView!
+    
+    @IBOutlet weak var cameraBtn: UIButton!
+    @IBOutlet weak var recordBtn: UIButton!
+    @IBOutlet weak var imagePreview: UIView!
     
     @IBOutlet weak var unavailableCameraLbl: UILabel!
     
@@ -28,6 +33,9 @@ class CameraVC: UIViewController {
         unavailableCameraLbl.isHidden = true
         previewView.layer.addSublayer(previewLayer)
         
+        imagePreview.backgroundColor = .clear
+        imagePreview.isOpaque = false
+        
         checkCameraPermissions()
     }
     
@@ -35,6 +43,15 @@ class CameraVC: UIViewController {
         super.viewDidLayoutSubviews()
         
         previewLayer.frame = view.bounds
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        guard Auth.auth().currentUser != nil else {
+            performSegue(withIdentifier: "LoginVC", sender: nil)
+            return
+        }
     }
     
     private func checkCameraPermissions(){
@@ -140,13 +157,83 @@ class CameraVC: UIViewController {
         
         print("Change front and rear camera!!")
     }
+    
+    func toggleMovieRecording(){
+        
+        output.capturePhoto(with: AVCapturePhotoSettings(), delegate: self)
+    
+    }
+    
+    func saveToPhotosUsingPhotoKit(image: UIImage){
+        
+        PHPhotoLibrary.shared().performChanges{
+            // Create a creation request from your UIImage object
+            
+            PHAssetChangeRequest.creationRequestForAsset(from: image)
+        } completionHandler: {success, error in
+            
+            if success {
+                print("Successfully saved image via PhotoKit.")
+            } else if let error = error {
+                print("Error saving image: \(error.localizedDescription)")
+            }
+        }
+    }
   
     @IBAction func recordBtnPressed(_ sender: UIButton) {
+        
+        shouldEnableCameraUI(enable: true)
+        toggleMovieRecording()
+        
     }
     
     @IBAction func changeCameraBtnPressed(_ sender: UIButton) {
         
+        shouldEnableRecordUI(enable: true)
         changeCamera()
+    }
+    
+}
+
+extension CameraVC: AVCapturePhotoCaptureDelegate {
+    
+    func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: (any Error)?) {
+        
+        guard let data = photo.fileDataRepresentation() else {
+            return
+        }
+        
+        guard let image = UIImage(data: data) else {
+            return
+        }
+        
+        let imageView = UIImageView(image: image)
+        imageView.contentMode = .scaleAspectFit
+        imageView.frame = imagePreview.bounds
+        imagePreview.addSubview(imageView)
+        
+        saveToPhotosUsingPhotoKit(image: image)
+    }
+}
+
+extension CameraVC: CameraVCDelegate {
+    
+    func shouldEnableRecordUI(enable: Bool) {
+        cameraBtn.isEnabled = enable
+        print("Should enable camera UI: \(enable)")
+    }
+    
+    func shouldEnableCameraUI(enable: Bool) {
+        recordBtn.isEnabled = enable
+        print("Should enable record UI: \(enable)")
+    }
+    
+    func canStartRecording() {
+        print("Recording has started")
+    }
+    
+    func recordingHasStarted() {
+        print("Can start recording")
     }
     
 }
