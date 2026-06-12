@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="DIz-UD-wgf">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
@@ -233,6 +233,76 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-115.26717557251908" y="87.323943661971839"/>
+        </scene>
+        <!--UsersVC-->
+        <scene sceneID="YXn-gu-Ske">
+            <objects>
+                <viewController id="DIz-UD-wgf" customClass="UsersVC" customModule="DevChat" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="lwC-Nr-bhm">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="b9S-mb-dJ2">
+                                <rect key="frame" x="0.0" y="118" width="393" height="64"/>
+                                <color key="barTintColor" red="0.76078431369999999" green="0.95294117649999999" blue="0.01176470588" alpha="1" colorSpace="calibratedRGB"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <outlet property="delegate" destination="DIz-UD-wgf" id="ZTT-Sj-Yam"/>
+                                </connections>
+                            </searchBar>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="SLz-aZ-xNj">
+                                <rect key="frame" x="0.0" y="202" width="393" height="650"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="UserCell" id="FgI-3j-48F" customClass="UserCell" customModule="DevChat" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="51"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="FgI-3j-48F" id="bJc-MU-sVV">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="jonbon23kickdawg" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="o46-Ay-1qB">
+                                                    <rect key="frame" x="23" y="9.6666666666666643" width="244" height="32"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="32" id="GcG-au-v5r"/>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="244" id="bOc-r5-4CI"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="21"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="o46-Ay-1qB" firstAttribute="leading" secondItem="bJc-MU-sVV" secondAttribute="leading" constant="23" id="Nmf-t6-Z0t"/>
+                                                <constraint firstItem="o46-Ay-1qB" firstAttribute="centerY" secondItem="bJc-MU-sVV" secondAttribute="centerY" id="yDp-WE-q7I"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="firstNameLbl" destination="o46-Ay-1qB" id="maS-sv-NSL"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="AgB-K2-Mmv"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="SLz-aZ-xNj" firstAttribute="leading" secondItem="AgB-K2-Mmv" secondAttribute="leading" id="92b-Ra-mBw"/>
+                            <constraint firstItem="b9S-mb-dJ2" firstAttribute="leading" secondItem="lwC-Nr-bhm" secondAttribute="leading" id="AiC-wu-ImF"/>
+                            <constraint firstItem="SLz-aZ-xNj" firstAttribute="trailing" secondItem="AgB-K2-Mmv" secondAttribute="trailing" id="Ry5-1D-m2t"/>
+                            <constraint firstItem="SLz-aZ-xNj" firstAttribute="top" secondItem="b9S-mb-dJ2" secondAttribute="bottom" constant="20" id="ZmG-jc-jeq"/>
+                            <constraint firstAttribute="trailing" secondItem="b9S-mb-dJ2" secondAttribute="trailing" id="dic-FM-7dj"/>
+                            <constraint firstItem="b9S-mb-dJ2" firstAttribute="top" secondItem="AgB-K2-Mmv" secondAttribute="top" id="hva-Ay-2ii"/>
+                            <constraint firstAttribute="bottom" secondItem="SLz-aZ-xNj" secondAttribute="bottom" id="ywx-HN-tbl"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="myTableView" destination="SLz-aZ-xNj" id="fAA-Qo-Oj4"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dmz-yT-AYQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="736.64122137404581" y="86.619718309859152"/>
         </scene>
     </scenes>
     <resources>

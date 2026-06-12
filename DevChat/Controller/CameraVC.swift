@@ -48,10 +48,12 @@ class CameraVC: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        guard Auth.auth().currentUser != nil else {
+        performSegue(withIdentifier: "LoginVC", sender: nil)
+        
+        /*guard Auth.auth().currentUser != nil else {
             performSegue(withIdentifier: "LoginVC", sender: nil)
             return
-        }
+        }*/
     }
     
     private func checkCameraPermissions(){
